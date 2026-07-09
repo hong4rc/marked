@@ -1,0 +1,19 @@
+src/rules.ts
+  s_e0b8fd8d363c77::t_42542e6eb118cc 398
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "c9e9192ce7ddabcf1884eab09976f80379005c0c",
+  "prompts": {},
+  "sessions": {
+    "s_e0b8fd8d363c77": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "62419bc9-293e-454f-b567-e408bdc13e50",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "hong4rc <hong4rc@gmail.com>"
+    }
+  }
+}
