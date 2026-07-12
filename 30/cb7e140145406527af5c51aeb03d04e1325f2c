@@ -1,0 +1,23 @@
+src/rules.ts
+  s_78d52e6fa8839b::t_7d3360a4da8f54 118,127
+test/specs/new/lheading_hash_prefix.html
+  s_78d52e6fa8839b::t_bff7624f4bbb27 1-3
+test/specs/new/lheading_hash_prefix.md
+  s_78d52e6fa8839b::t_0cfb87cfc98ac8 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "30cb7e140145406527af5c51aeb03d04e1325f2c",
+  "prompts": {},
+  "sessions": {
+    "s_78d52e6fa8839b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4c75b641-2947-440c-b25b-a41e199b881e",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "hong4rc <hong4rc@gmail.com>"
+    }
+  }
+}
