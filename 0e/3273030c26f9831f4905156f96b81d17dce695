@@ -1,0 +1,21 @@
+src/rules.ts
+  s_78d52e6fa8839b::t_9d756ca869ce9e 172,221,237
+test/specs/redos/quadratic_tilde_paragraph_interrupt.cjs
+  s_78d52e6fa8839b::t_354eeec5957784 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "0e3273030c26f9831f4905156f96b81d17dce695",
+  "prompts": {},
+  "sessions": {
+    "s_78d52e6fa8839b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4c75b641-2947-440c-b25b-a41e199b881e",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "hong4rc <hong4rc@gmail.com>"
+    }
+  }
+}
