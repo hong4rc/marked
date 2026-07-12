@@ -1,0 +1,21 @@
+src/rules.ts
+  s_78d52e6fa8839b::t_8d2b515d065122 152,154-156
+test/specs/redos/quadratic_html_block_close.cjs
+  s_78d52e6fa8839b::t_8c448e1395065c 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "9225a67dee16d6908b9832491e8ecfb496837086",
+  "prompts": {},
+  "sessions": {
+    "s_78d52e6fa8839b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4c75b641-2947-440c-b25b-a41e199b881e",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "hong4rc <hong4rc@gmail.com>"
+    }
+  }
+}
