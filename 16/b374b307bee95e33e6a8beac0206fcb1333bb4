@@ -1,0 +1,23 @@
+test/specs/redos/quadratic_inline_masking.cjs
+  s_f7ea8c81376037::t_a0e9a8a4356b61 3-4
+  s_f7ea8c81376037::t_fe9d6af8a07bc7 8,11-12
+  s_f7ea8c81376037::t_ef3279e9969635 1-2,5-7,9-10,13-14
+src/Lexer.ts
+  s_f7ea8c81376037::t_f38b8448a72f9e 312-315,320,323-326
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "16b374b307bee95e33e6a8beac0206fcb1333bb4",
+  "prompts": {},
+  "sessions": {
+    "s_f7ea8c81376037": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0f7ed270-6f62-496d-b1f8-6e7a801cd182",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "hong4rc <hong4rc@gmail.com>"
+    }
+  }
+}
