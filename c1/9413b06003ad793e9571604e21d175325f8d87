@@ -1,0 +1,21 @@
+test/specs/redos/quadratic_email_autolink.cjs
+  s_69977761f4e85d::t_ea77c7d6a49827 1-10
+src/rules.ts
+  s_69977761f4e85d::t_81c3c7b1592fb8 476
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "c19413b06003ad793e9571604e21d175325f8d87",
+  "prompts": {},
+  "sessions": {
+    "s_69977761f4e85d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "76aa7a68-f106-41c4-863b-90e23ecf6a2a",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "hong4rc <hong4rc@gmail.com>"
+    }
+  }
+}
