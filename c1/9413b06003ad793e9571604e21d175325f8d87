@@ -2,6 +2,7 @@ test/specs/redos/quadratic_email_autolink.cjs
   s_69977761f4e85d::t_ea77c7d6a49827 1-10
 src/rules.ts
   s_69977761f4e85d::t_81c3c7b1592fb8 476
+  s_69977761f4e85d::t_fa58d98395364e 480
 ---
 {
   "schema_version": "authorship/3.0.0",
