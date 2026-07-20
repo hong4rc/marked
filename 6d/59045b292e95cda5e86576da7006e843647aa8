@@ -1,0 +1,25 @@
+src/Lexer.ts
+  s_b3204546deb6f5::t_622036ce5c0d40 431,454
+src/Tokenizer.ts
+  s_b3204546deb6f5::t_e38f46c8f93c68 913,915-919,954-959
+src/rules.ts
+  s_b3204546deb6f5::t_c6439a8eeb2066 80-81,447,449,482-486,492-496,510-513
+test/specs/redos/quadratic_email_autolink.cjs
+  s_b3204546deb6f5::t_1187386d0fc9ac 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "6d59045b292e95cda5e86576da7006e843647aa8",
+  "prompts": {},
+  "sessions": {
+    "s_b3204546deb6f5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a31528e91c01d2982",
+        "model": "unknown"
+      },
+      "human_author": "hong4rc <hong4rc@gmail.com>"
+    }
+  }
+}
