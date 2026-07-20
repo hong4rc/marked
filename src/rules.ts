@@ -77,6 +77,8 @@ export const other = {
   endAngleBracket: />$/,
   pedanticHrefTitle: /^([^'"]*[^\s])\s+(['"])(.*)\2/,
   unicodeAlphaNumeric: /[\p{L}\p{N}]/u,
+  urlEmailLocalChar: /[A-Za-z0-9._+-]/,
+  textEmailLocalChar: /[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]/,
   escapeTest: /[&<>"']/,
   escapeReplace: /[&<>"']/g,
   escapeTestNoEncode: /[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/,
@@ -442,7 +444,9 @@ const inlineNormal = {
   reflinkSearch,
   tag,
   text: inlineText,
+  textNoEmail: inlineText,
   url: noopTest,
+  urlNoEmail: noopTest,
 };
 
 type InlineKeys = keyof typeof inlineNormal;
@@ -475,9 +479,19 @@ const inlineGfm: Record<InlineKeys, RegExp> = {
     .replace('protocol', _caseInsensitiveProtocol)
     .replace('email', /[A-Za-z0-9._+-]+(@)[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![-_])/)
     .getRegex(),
+  // same as url but without the email branch, for positions where prevChar
+  // rules out the start of a new local-part run (see Tokenizer#url)
+  urlNoEmail: edit(/^((?:protocol):\/\/|www\.)(?:[a-zA-Z0-9\-]+\.?)+[^\s<]*/)
+    .replace('protocol', _caseInsensitiveProtocol)
+    .getRegex(),
   _backpedal: /(?:[^?!.,:;*_'"~()&]+|\([^)]*\)|&(?![a-zA-Z0-9]+;$)|[?!.,:;*_'"~)]+(?!$))+/,
   del: /^(~~?)(?=[^\s~])((?:\\[\s\S]|[^\\])*?(?:\\[\s\S]|[^\s~\\]))\1(?=[^~]|$)/,
   text: edit(/^(`+|~+|[^`~])(?:(?=[`~])|(?= {2,}\n)|(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|protocol:\/\/|www\.|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)))/)
+    .replace('protocol', _caseInsensitiveProtocol)
+    .getRegex(),
+  // same as text but without the early email lookahead, for positions where
+  // prevChar rules out the start of a new local-part run (see Tokenizer#inlineText)
+  textNoEmail: edit(/^(`+|~+|[^`~])(?:(?=[`~])|(?= {2,}\n)|[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|protocol:\/\/|www\.|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)))/)
     .replace('protocol', _caseInsensitiveProtocol)
     .getRegex(),
 };
@@ -490,6 +504,10 @@ const inlineBreaks: Record<InlineKeys, RegExp> = {
   ...inlineGfm,
   br: edit(br).replace('{2,}', '*').getRegex(),
   text: edit(inlineGfm.text)
+    .replace('\\b_', '\\b_| {2,}\\n')
+    .replace(/\{2,\}/g, '*')
+    .getRegex(),
+  textNoEmail: edit(inlineGfm.textNoEmail)
     .replace('\\b_', '\\b_| {2,}\\n')
     .replace(/\{2,\}/g, '*')
     .getRegex(),

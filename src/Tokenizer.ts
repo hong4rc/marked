@@ -910,9 +910,13 @@ export class _Tokenizer<ParserOutput = string, RendererOutput = string> {
     }
   }
 
-  url(src: string): Tokens.Link | undefined {
+  url(src: string, prevChar = ''): Tokens.Link | undefined {
     let cap;
-    if (cap = this.rules.inline.url.exec(src)) {
+    // prevChar being part of the email local-part class means we're mid local-part
+    // run; a full email attempt here would just repeat the one already tried (and
+    // consumed or ruled out) at the run's start, so skip straight to the non-email regex
+    const urlRegex = this.rules.other.urlEmailLocalChar.test(prevChar) ? this.rules.inline.urlNoEmail : this.rules.inline.url;
+    if (cap = urlRegex.exec(src)) {
       let text, href;
       if (cap[2] === '@') {
         text = cap[0];
@@ -947,8 +951,12 @@ export class _Tokenizer<ParserOutput = string, RendererOutput = string> {
     }
   }
 
-  inlineText(src: string): Tokens.Text | undefined {
-    const cap = this.rules.inline.text.exec(src);
+  inlineText(src: string, prevChar = ''): Tokens.Text | undefined {
+    // prevChar being part of the email local-part class means we're mid local-part
+    // run; the early email lookahead here would just repeat the one already tried
+    // at the run's start, so skip it (the late, mid-text lookahead is unaffected)
+    const textRegex = this.rules.other.textEmailLocalChar.test(prevChar) ? this.rules.inline.textNoEmail : this.rules.inline.text;
+    const cap = textRegex.exec(src);
     if (cap) {
       const escaped = this.lexer.state.inRawBlock;
       return {
